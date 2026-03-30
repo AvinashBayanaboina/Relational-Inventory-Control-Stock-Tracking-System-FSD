@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockIQ - Relational Inventory Control</title>
+    <!-- Use Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-boxes-stacked logo-icon"></i>
+                <span class="logo-text">StockIQ</span>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active" data-target="view-dashboard"><a href="#"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+                    <li data-target="view-inventory"><a href="#"><i class="fa-solid fa-box"></i> Inventory</a></li>
+                    <li data-target="view-transactions"><a href="#"><i class="fa-solid fa-arrow-right-arrow-left"></i> Transactions</a></li>
+                    <li data-target="view-suppliers"><a href="#"><i class="fa-solid fa-truck-field"></i> Suppliers</a></li>
+                    <li data-target="view-reports"><a href="#"><i class="fa-solid fa-file-invoice"></i> Reports</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#"><i class="fa-solid fa-gear"></i> Settings</a>
+                <a href="index.html"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search inventory, SKUs, or suppliers...">
+                </div>
+                <div class="header-actions">
+                    <div class="user-profile" style="cursor: default;">
+                        <div class="avatar">AD</div>
+                        <span class="user-name">Admin User</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <div id="view-dashboard" class="view-section">
+                <div class="dashboard-content">
+                    <div class="page-title">
+                        <h1>Inventory Overview</h1>
+                        <p>Relational Inventory Control & Stock Tracking System</p>
+                    </div>
+
+                    <!-- KPI Cards -->
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-icon"><i class="fa-solid fa-cubes"></i></div>
+                            <div class="kpi-details">
+                                <h3>Total Assets</h3>
+                                <p class="kpi-value">12,450</p>
+                                <span class="kpi-trend positive"><i class="fa-solid fa-arrow-up"></i> +2.4% this month</span>
+                            </div>
+                        </div>
+                        <div class="kpi-card alert-card">
+                            <div class="kpi-icon alert-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                            <div class="kpi-details">
+                                <h3>Low Stock Alerts</h3>
+                                <p class="kpi-value alert-text">14 Items</p>
+                                <span class="kpi-trend negative">Requires immediate action</span>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                            <div class="kpi-details">
+                                <h3>Pending Deliveries</h3>
+                                <p class="kpi-value">8 Orders</p>
+                                <span class="kpi-trend neutral">Arriving next 7 days</span>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon"><i class="fa-solid fa-sack-dollar"></i></div>
+                            <div class="kpi-details">
+                                <h3>Inventory Value</h3>
+                                <p class="kpi-value">₹ 1.2M</p>
+                                <span class="kpi-trend positive"><i class="fa-solid fa-arrow-up"></i> +0.8% this month</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Data Section -->
+                    <div class="data-section">
+                        <div class="data-card">
+                            <div class="card-header">
+                                <h2>Critical Stock Levels</h2>
+                                <button class="btn-primary">View All Alerts <i class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>SKU</th>
+                                            <th>Product Name</th>
+                                            <th>Category</th>
+                                            <th>Selling Price</th>
+                                            <th>Location</th>
+                                            <th>Stock</th>
+                                            <th>Reorder Level</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="critical-stock-tbody">
+                                        <tr><td colspan="9" style="text-align: center;">Loading critical stock...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="data-section grid-2-col">
+                        <div class="data-card">
+                            <div class="card-header">
+                                <h2>Top Suppliers</h2>
+                                <i class="fa-solid fa-ellipsis" style="color: var(--gray-400); cursor: pointer;"></i>
+                            </div>
+                            <ul class="supplier-list">
+                                <li>
+                                    <div class="supplier-info">
+                                        <div class="supplier-avatar">TC</div>
+                                        <div>
+                                            <h4>TechCorp Industries</h4>
+                                            <p>Hardware & Server Racks</p>
+                                        </div>
+                                    </div>
+                                    <div class="supplier-score">98% on-time</div>
+                                </li>
+                                <li>
+                                    <div class="supplier-info">
+                                        <div class="supplier-avatar style-2">NE</div>
+                                        <div>
+                                            <h4>NetEdge Solutions</h4>
+                                            <p>Networking Cables</p>
+                                        </div>
+                                    </div>
+                                    <div class="supplier-score">95% on-time</div>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="data-card">
+                            <div class="card-header">
+                                <h2>Recent Activity</h2>
+                                <i class="fa-solid fa-ellipsis" style="color: var(--gray-400); cursor: pointer;"></i>
+                            </div>
+                            <ul class="activity-timeline">
+                                <li>
+                                    <div class="timeline-marker"></div>
+                                    <div class="timeline-content">
+                                        <p><strong>PO-2024-081</strong> approved for ₹ 12,40,000</p>
+                                        <span class="time">10 minutes ago</span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="timeline-marker alert-marker"></div>
+                                    <div class="timeline-content">
+                                        <p>Stock depleted: <strong>Cooling Fan Module 120mm</strong></p>
+                                        <span class="time">2 hours ago</span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="timeline-marker success-marker"></div>
+                                    <div class="timeline-content">
+                                        <p>Shipment received from <strong>TechCorp Industries</strong></p>
+                                        <span class="time">Yesterday</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inventory View -->
+            <div id="view-inventory" class="view-section" style="display: none;">
+                <div class="dashboard-content">
+                    <div class="page-title" style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <h1>Inventory Management</h1>
+                            <p>Track and manage all stock items</p>
+                        </div>
+                        <a href="manage-products.html" class="btn-primary" style="text-decoration: none;"><i class="fa-solid fa-box-open"></i> Manage Products</a>
+                    </div>
+                    
+                    <div class="data-card">
+                        <div class="card-header">
+                            <h2>All Items</h2>
+                            <div class="search-bar" style="width: 250px; padding: 6px 12px; margin: 0;">
+                                <i class="fa-solid fa-magnifying-glass" style="font-size: 13px;"></i>
+                                <input type="text" placeholder="Search items..." style="font-size: 13px;">
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>SKU</th>
+                                        <th>Product Name</th>
+                                        <th>Category</th>
+                                        <th>Selling Price</th>
+                                        <th>Stock</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="inventory-tbody">
+                                    <tr><td colspan="7" style="text-align: center;">Loading inventory...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transactions View -->
+            <div id="view-transactions" class="view-section" style="display: none;">
+                <div class="dashboard-content">
+                    <div class="page-title">
+                        <h1>Transactions</h1>
+                        <p>Recent inbound and outbound stock movements</p>
+                    </div>
+                    <div class="data-card">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Txn ID</th>
+                                        <th>Date & Time</th>
+                                        <th>Type</th>
+                                        <th>Item</th>
+                                        <th>Qty</th>
+                                        <th>User</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>TX-8821</td>
+                                        <td>2024-03-22 09:15 AM</td>
+                                        <td><span class="status-badge" style="background: rgba(42,157,143,0.1); color: var(--success-green); border: 1px solid rgba(42,157,143,0.2);"><i class="fa-solid fa-arrow-down"></i> Inbound</span></td>
+                                        <td>Enterprise Router MX400</td>
+                                        <td style="color: var(--success-green); font-weight: 600;">+25</td>
+                                        <td>Admin User</td>
+                                    </tr>
+                                    <tr>
+                                        <td>TX-8820</td>
+                                        <td>2024-03-22 08:30 AM</td>
+                                        <td><span class="status-badge warning"><i class="fa-solid fa-arrow-up"></i> Outbound</span></td>
+                                        <td>Cat6 Ethernet Cable</td>
+                                        <td style="color: var(--warning-orange); font-weight: 600;">-2</td>
+                                        <td>Jane Doe</td>
+                                    </tr>
+                                    <tr>
+                                        <td>TX-8819</td>
+                                        <td>2024-03-21 04:45 PM</td>
+                                        <td><span class="status-badge warning"><i class="fa-solid fa-arrow-up"></i> Outbound</span></td>
+                                        <td>Industrial Server Rack 42U</td>
+                                        <td style="color: var(--warning-orange); font-weight: 600;">-1</td>
+                                        <td>Mike Smith</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suppliers View -->
+            <div id="view-suppliers" class="view-section" style="display: none;">
+                <div class="dashboard-content">
+                    <div class="page-title" style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <h1>Supplier Directory</h1>
+                            <p>Manage vendors and contacts</p>
+                        </div>
+                        <a href="manage-suppliers.html" class="btn-primary" style="text-decoration: none;"><i class="fa-solid fa-plus"></i> Add Supplier</a>
+                    </div>
+                    <div class="grid-2-col">
+                        <div class="kpi-card" style="flex-direction: column; cursor: default;">
+                            <div style="display:flex; align-items:center; gap: 16px; margin-bottom: 20px;">
+                                <div class="supplier-avatar">TC</div>
+                                <div>
+                                    <h3 style="color: var(--slate-gray); font-size: 16px; margin-bottom: 4px; text-transform: none;">TechCorp Industries</h3>
+                                    <p style="color: var(--gray-600); font-size: 13px;">Hardware & Racks</p>
+                                </div>
+                            </div>
+                            <div style="width: 100%; border-top: 1px solid var(--gray-200); padding-top: 16px;">
+                                <p style="font-size:14px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-envelope" style="color: var(--gray-600); width: 16px;"></i> support@techcorp.com</p>
+                                <p style="font-size:14px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-phone" style="color: var(--gray-600); width: 16px;"></i> +1 (555) 123-4567</p>
+                                <p style="font-size:14px; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-location-dot" style="color: var(--gray-600); width: 16px;"></i> 100 Tech Blvd, Silicon Valley</p>
+                            </div>
+                        </div>
+                        <div class="kpi-card" style="flex-direction: column; cursor: default;">
+                            <div style="display:flex; align-items:center; gap: 16px; margin-bottom: 20px;">
+                                <div class="supplier-avatar style-2">NE</div>
+                                <div>
+                                    <h3 style="color: var(--slate-gray); font-size: 16px; margin-bottom: 4px; text-transform: none;">NetEdge Solutions</h3>
+                                    <p style="color: var(--gray-600); font-size: 13px;">Networking</p>
+                                </div>
+                            </div>
+                            <div style="width: 100%; border-top: 1px solid var(--gray-200); padding-top: 16px;">
+                                <p style="font-size:14px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-envelope" style="color: var(--gray-600); width: 16px;"></i> sales@netedge.net</p>
+                                <p style="font-size:14px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-phone" style="color: var(--gray-600); width: 16px;"></i> +1 (555) 987-6543</p>
+                                <p style="font-size:14px; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-location-dot" style="color: var(--gray-600); width: 16px;"></i> 450 Cable St, New York</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports View -->
+            <div id="view-reports" class="view-section" style="display: none;">
+                <div class="dashboard-content">
+                    <div class="page-title">
+                        <h1>Reports</h1>
+                        <p>Generate and export operational insights</p>
+                    </div>
+                    <div class="grid-2-col">
+                        <div class="data-card" style="padding: 32px 24px; text-align: center;">
+                            <div style="width: 64px; height: 64px; background: rgba(0,119,182,0.1); color: var(--corporate-blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 20px;">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </div>
+                            <h3 style="margin-bottom: 12px; font-size: 18px;">Stock Valuation Report</h3>
+                            <p style="color: var(--gray-600); margin-bottom: 24px; font-size: 14px; line-height: 1.5;">Comprehensive breakdown of current inventory asset values, depreciation, and category totals.</p>
+                            <button id="btn-download-pdf" class="btn-primary" style="margin: 0 auto;"><i class="fa-solid fa-download"></i> Download PDF</button>
+                        </div>
+                        <div class="data-card" style="padding: 32px 24px; text-align: center;">
+                            <div style="width: 64px; height: 64px; background: rgba(42,157,143,0.1); color: var(--success-green); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 20px;">
+                                <i class="fa-solid fa-file-csv"></i>
+                            </div>
+                            <h3 style="margin-bottom: 12px; font-size: 18px;">Transaction History</h3>
+                            <p style="color: var(--gray-600); margin-bottom: 24px; font-size: 14px; line-height: 1.5;">Raw data export of all inbound and outbound movements for the last 30 days.</p>
+                            <button id="btn-export-csv" class="btn-primary" style="margin: 0 auto; background-color: var(--success-green);"><i class="fa-solid fa-file-csv"></i> Export CSV</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- jsPDF and AutoTable for PDF Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

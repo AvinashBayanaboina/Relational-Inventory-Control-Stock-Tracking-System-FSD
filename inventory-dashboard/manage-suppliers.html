@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Suppliers - StockIQ</title>
+    <!-- Use Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+    <style>
+        .management-grid {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        .form-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(255,255,255,0.6);
+            position: sticky;
+            top: 100px;
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: var(--slate-gray); }
+        .form-group input, .form-group select {
+            width: 100%; padding: 12px 16px; border: 1px solid var(--gray-300);
+            border-radius: var(--radius-md); font-size: 14px; outline: none; transition: border 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus { border-color: var(--corporate-blue); box-shadow: 0 0 0 3px rgba(0,119,182,0.1); }
+        
+        .action-flex {
+            display: flex; gap: 12px; margin-top: 24px;
+        }
+        
+        .btn-outline {
+            background: transparent; color: var(--corporate-blue); border: 1px solid var(--corporate-blue);
+            padding: 10px 20px; border-radius: var(--radius-md); font-size: 14px; font-weight: 600;
+            cursor: pointer; transition: all 0.3s; width: 100%; display: flex; justify-content: center; align-items: center; gap: 8px;
+        }
+        .btn-outline:hover { background: rgba(0, 119, 182, 0.05); }
+
+        .btn-danger {
+            background: transparent; color: var(--alert-red); border: none;
+            padding: 6px 12px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 600;
+            cursor: pointer; transition: background 0.2s;
+        }
+        .btn-danger:hover { background: var(--alert-red-light); }
+        
+        .top-header-nav {
+            display: flex; align-items: center; gap: 16px; margin-bottom: 32px;
+        }
+        .back-link {
+            color: var(--gray-600); text-decoration: none; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 8px; transition: color 0.2s;
+        }
+        .back-link:hover { color: var(--corporate-blue); }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-boxes-stacked logo-icon"></i>
+                <span class="logo-text">StockIQ</span>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li data-target="view-dashboard"><a href="dashboard.html"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+                    <li data-target="view-inventory"><a href="dashboard.html"><i class="fa-solid fa-box"></i> Inventory</a></li>
+                    <li data-target="view-transactions"><a href="dashboard.html"><i class="fa-solid fa-arrow-right-arrow-left"></i> Transactions</a></li>
+                    <li class="active" data-target="view-suppliers"><a href="dashboard.html"><i class="fa-solid fa-truck-field"></i> Suppliers</a></li>
+                    <li data-target="view-reports"><a href="dashboard.html"><i class="fa-solid fa-file-invoice"></i> Reports</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#"><i class="fa-solid fa-gear"></i> Settings</a>
+                <a href="index.html"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search inventory, SKUs, or suppliers...">
+                </div>
+                <div class="header-actions">
+                    <div class="user-profile" style="cursor: default;">
+                        <div class="avatar">AD</div>
+                        <span class="user-name">Admin User</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+                <div class="top-header-nav">
+                    <a href="dashboard.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+                </div>
+                
+                <div class="page-title">
+                    <h1>Manage Suppliers</h1>
+                    <p>Add new suppliers, update contact details, or remove vendors from directory</p>
+                </div>
+
+                <div class="management-grid">
+                    <!-- Add/Edit Form -->
+                    <div class="form-card">
+                        <h2 style="font-size: 18px; margin-bottom: 24px; border-bottom: 1px solid var(--gray-200); padding-bottom: 16px;">Supplier Details</h2>
+                        <form id="supplierForm" onsubmit="event.preventDefault(); alert('Supplier details saved successfully!');">
+                            <div class="form-group">
+                                <label for="supId">Supplier ID</label>
+                                <input type="text" id="supId" placeholder="e.g. SUP-101" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="supName">Company Name</label>
+                                <input type="text" id="supName" placeholder="Enter company name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="supCategory">Category</label>
+                                <select id="supCategory">
+                                    <option>Hardware</option>
+                                    <option>Networking</option>
+                                    <option>Components</option>
+                                    <option>Packaging</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="supEmail">Contact Email</label>
+                                <input type="email" id="supEmail" placeholder="vendor@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="supPhone">Phone Number</label>
+                                <input type="text" id="supPhone" placeholder="+91 98765 43210" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="supStatus">Status</label>
+                                <select id="supStatus">
+                                    <option value="Active">Active</option>
+                                    <option value="On Hold">On Hold</option>
+                                    <option value="Inactive">Inactive</option>
+                                </select>
+                            </div>
+                            <div class="action-flex">
+                                <button type="reset" class="btn-outline">Clear</button>
+                                <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;"><i class="fa-solid fa-floppy-disk"></i> Save Supplier</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Suppliers Table -->
+                    <div class="data-card">
+                        <div class="card-header">
+                            <h2>Existing Suppliers</h2>
+                            <div class="search-bar" style="width: 250px; padding: 6px 12px; margin: 0;">
+                                <i class="fa-solid fa-magnifying-glass" style="font-size: 13px;"></i>
+                                <input type="text" placeholder="Search vendors..." style="font-size: 13px;">
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Company</th>
+                                        <th>Category</th>
+                                        <th>Contact</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="font-weight: 500;">SUP-101</td>
+                                        <td>TechCorp Industries</td>
+                                        <td>Hardware</td>
+                                        <td>
+                                            <div style="font-size: 12px;"><i class="fa-solid fa-envelope" style="color: var(--gray-500);"></i> support@techcorp.com</div>
+                                            <div style="font-size: 12px;"><i class="fa-solid fa-phone" style="color: var(--gray-500);"></i> +1 (555) 123-4567</div>
+                                        </td>
+                                        <td><span class="status-badge success">Active</span></td>
+                                        <td style="display: flex; gap: 8px;">
+                                            <button class="btn-text edit-populate-btn" onclick="populateForm('SUP-101', 'TechCorp Industries', 'Hardware', 'support@techcorp.com', '+1 (555) 123-4567', 'Active')"><i class="fa-solid fa-pen"></i></button>
+                                            <button class="btn-danger"><i class="fa-solid fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight: 500;">SUP-102</td>
+                                        <td>NetEdge Solutions</td>
+                                        <td>Networking</td>
+                                        <td>
+                                            <div style="font-size: 12px;"><i class="fa-solid fa-envelope" style="color: var(--gray-500);"></i> sales@netedge.net</div>
+                                            <div style="font-size: 12px;"><i class="fa-solid fa-phone" style="color: var(--gray-500);"></i> +1 (555) 987-6543</div>
+                                        </td>
+                                        <td><span class="status-badge success">Active</span></td>
+                                        <td style="display: flex; gap: 8px;">
+                                            <button class="btn-text edit-populate-btn" onclick="populateForm('SUP-102', 'NetEdge Solutions', 'Networking', 'sales@netedge.net', '+1 (555) 987-6543', 'Active')"><i class="fa-solid fa-pen"></i></button>
+                                            <button class="btn-danger"><i class="fa-solid fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight: 500;">SUP-103</td>
+                                        <td>Global Components</td>
+                                        <td>Components</td>
+                                        <td>
+                                            <div style="font-size: 12px;"><i class="fa-solid fa-envelope" style="color: var(--gray-500);"></i> orders@globalcomp.com</div>
+                                            <div style="font-size: 12px;"><i class="fa-solid fa-phone" style="color: var(--gray-500);"></i> +91 98765 12345</div>
+                                        </td>
+                                        <td><span class="status-badge warning">On Hold</span></td>
+                                        <td style="display: flex; gap: 8px;">
+                                            <button class="btn-text edit-populate-btn" onclick="populateForm('SUP-103', 'Global Components', 'Components', 'orders@globalcomp.com', '+91 98765 12345', 'On Hold')"><i class="fa-solid fa-pen"></i></button>
+                                            <button class="btn-danger"><i class="fa-solid fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function populateForm(id, name, category, email, phone, status) {
+            document.getElementById('supId').value = id;
+            document.getElementById('supName').value = name;
+            document.getElementById('supCategory').value = category;
+            document.getElementById('supEmail').value = email;
+            document.getElementById('supPhone').value = phone;
+            document.getElementById('supStatus').value = status;
+            
+            // Scroll to form smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Highlight form
+            const formCard = document.querySelector('.form-card');
+            formCard.style.boxShadow = '0 0 0 4px rgba(0, 119, 182, 0.2)';
+            setTimeout(() => {
+                formCard.style.boxShadow = 'var(--shadow-md)';
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

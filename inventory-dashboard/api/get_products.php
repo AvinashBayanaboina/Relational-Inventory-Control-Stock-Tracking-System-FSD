@@ -1,0 +1,16 @@
+<?php
+header('Content-Type: application/json');
+header('Access-Control-Allow-Origin: *');
+
+require_once 'db.php';
+
+try {
+    $stmt = $pdo->query("SELECT * FROM products ORDER BY id DESC");
+    $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    
+    // Format to match the frontend array structure if needed, or send objects
+    echo json_encode($products);
+} catch(PDOException $e) {
+    echo json_encode(["error" => "Failed to fetch products: " . $e->getMessage()]);
+}
+?>
